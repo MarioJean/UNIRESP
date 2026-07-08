@@ -1,0 +1,11 @@
+<svg width="120" height="140" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UNIRESP shield logo">
+  <!-- Outer shield: lime -->
+  <path d="M60 6 L108 24 V70 C108 100 86 122 60 132 C34 122 12 100 12 70 V24 Z" fill="#8dc63f"/>
+  <!-- Inner shield: green -->
+  <path d="M60 16 L99 30 V69 C99 94 81 112 60 121 C39 112 21 94 21 69 V30 Z" fill="#2f9e44"/>
+  <!-- UR monogram badge -->
+  <rect x="36" y="44" width="48" height="44" rx="12" fill="#f3f8f0"/>
+  <text x="60" y="77" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800" letter-spacing="-1" text-anchor="middle" fill="#2f9e44">UR</text>
+  <!-- Lime check / swoosh at the base -->
+  <path d="M34 96 L54 116 L96 68" stroke="#8dc63f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+</svg>

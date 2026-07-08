@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  UNIRESP brand theme.
+  Palette derived from the logo: bright lime + secure green on a deep ink base.
+  Tailwind v4 reads these tokens, so utilities like `bg-brand-green`,
+  `text-brand-lime`, `border-brand-ink` are available across the app.
+*/
+@theme {
+  --color-brand-lime: #8dc63f;
+  --color-brand-lime-dark: #6fa72c;
+  --color-brand-green: #2f9e44;
+  --color-brand-green-dark: #237a34;
+  --color-brand-ink: #10231a;
+  --color-brand-ink-soft: #1c3327;
+  --color-brand-mist: #f3f8f0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #ffffff;
+  --foreground: #10231a;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Subtle brand-tinted text selection */
+::selection {
+  background: color-mix(in srgb, var(--color-brand-lime) 40%, transparent);
+}
+
+/* Shared form input styling used by the quote form */
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-black/10 bg-white px-4 py-2.5 text-brand-ink outline-none transition placeholder:text-brand-ink/40 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20;
+  }
+}
+
+/* Blinking "recording" frame for the hero camera monitor */
+@keyframes rec-frame {
+  0%,
+  100% {
+    border-color: color-mix(in srgb, var(--color-brand-lime) 75%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand-lime) 0%, transparent);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--color-brand-lime) 15%, transparent);
+    box-shadow: 0 0 26px 1px color-mix(in srgb, var(--color-brand-lime) 22%, transparent);
+  }
+}
+
+.rec-frame {
+  animation: rec-frame 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-frame {
+    animation: none;
+    border-color: color-mix(in srgb, var(--color-brand-lime) 45%, transparent);
+  }
 }
